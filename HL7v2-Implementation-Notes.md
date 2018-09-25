@@ -42,13 +42,13 @@ If you already have an established user session (from OAUTH or some other mechan
 MSH|^~\&|TEST_HARNESS|TEST||||sid://E126DB753B3E044D8E80371E00A8170155989B0C5CF1BEB28BBD528F75146D65294289D97EE7EB6AD13EBBC301A16CA6|||
 ```
 
-# Note on BirthPlaces
+# Note on BirthPlaces / Dedicated Service Delivery Locations
 
-In an HL7v2 message the PID-23 segment allows for the specification of a plain-text (ST) birthplace. Unfortunately this field in SanteDB requires an actual Place or Organization to be linked. In order to overcome this, it is recommended using the PD1-3 information. For example, if we use the Elbonia sample dataset, and we wanted to indicate that BABY JOE was born at GOOD HEALTH HOSPITAL we would represent as:
+In an HL7v2 message the PID-23 segment allows for the specification of a plain-text (ST) birthplace. Unfortunately this field in SanteDB requires an actual Place or Organization to be linked. In order to overcome this, it is recommended using the official name of the birthplace or the UUID of the birthplace to be linked.
+
+For dedicated service delivery locations, the PD1-3 information should be specified. For example, if we use the Elbonia sample dataset, and we wanted to indicate that BABY JOE was born at GOOD HEALTH HOSPITAL and his primary delivery location is GOOD HEALTH HOSPITAL we would represent as:
 
 ```
 PID|||TC-2^^^TEST||BABY^JOE^^^^^L|MURRAY^^^^^^L|20180923|M|||1220 Main St.^^MAIN^ON^L8K5N2||||||||||||Good Health Hospital|||CA
 PD1|||Good Health Hospital^^^^^SanteDB1^^^^fd0d2a08-8e94-402b-84b6-cb3bc0a576a9|||||||||Y
 ```
-
-Note that **Good Health Hospital** appears both in PID-23 and PD1-3, however PD1-3 carries additional information that allows SanteDB to lookup the place. Here PD1-3-6 refers to the assigning authority (the name of server running) and PD1-3-10 carries the identifier of that place. It is also possible to use public identifiers and SanteDB will cross-reference, in either case PD1-3-6 and PD1-3-10 must be supplied
